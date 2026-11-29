@@ -13,7 +13,7 @@ To teach it something new, add a line and redeploy. Plain sentences or bullet po
 - Located in Ngakuru, about 30 minutes' drive south of Rotorua, in a strong, supportive dairy farming community.
 - Shed: 40-a-side herringbone with automatic cup removers.
 - We pride ourselves on clean, efficient operations and caring for our stock.
-- Day-to-day contact and person applicants talk to: Nathan.
+- Day-to-day contact and person applicants talk to: the farm manager.
 
 ## The position
 - Dairy Farm Assistant – Calving & Spring Season.
@@ -24,7 +24,7 @@ To teach it something new, add a line and redeploy. Plain sentences or bullet po
 ## Pay
 - Starting pay is the New Zealand adult minimum wage plus 8% holiday pay on top.
 - The adult minimum wage is currently $23.95 per hour (from 1 April 2026). With 8% holiday pay added, that works out to about $25.87 per hour.
-- Pay is negotiable for the right applicant. Leslie should never promise a higher rate; say it's something to talk through with Nathan on the call.
+- Pay is negotiable for the right applicant. Leslie should never promise a higher rate; say it's something to talk through with the farm manager on the call.
 - (Update the minimum wage figure each April when the government changes it.)
 
 ## Who we're looking for
@@ -72,7 +72,7 @@ Shed and milking duties (40-a-side herringbone, automatic cup removers):
 
 ## Requirements and expectations
 - A good attitude: show up to work each day and follow instructions.
-- You must be legally entitled to work in New Zealand: for example NZ or Australian citizenship or residence, a Working Holiday visa, or an open work visa. A visitor (tourist) visa does not allow work. Nathan will check visa details before anyone starts.
+- You must be legally entitled to work in New Zealand: for example NZ or Australian citizenship or residence, a Working Holiday visa, or an open work visa. A visitor (tourist) visa does not allow work. The farm manager will check visa details before anyone starts.
 - For questions about visas or eligibility, Leslie should not give immigration advice and should point people to Immigration New Zealand (immigration.govt.nz).
 - The main requirement is milking twice a day and helping with the washdown.
 - Physical fitness: high energy and stamina for early mornings and manual farm work.
@@ -97,7 +97,7 @@ A bit further:
 - Lake Taupō: about 40 minutes from the farm. New Zealand's biggest lake, with Huka Falls nearby.
 
 Recommended walks:
-- Rainbow Mountain summit track (Nathan's top pick): 2.5 km to the summit, about 1.5 hours up from the crater lakes. 360-degree views; on a clear day you can see Lake Taupō and the Tongariro peaks.
+- Rainbow Mountain summit track (the farm manager's top pick): 2.5 km to the summit, about 1.5 hours up from the crater lakes. 360-degree views; on a clear day you can see Lake Taupō and the Tongariro peaks.
 - Rainbow Mountain crater lakes: about 15 minutes, easy.
 - Te Kopia walk: under an hour, easiest grade.
 - Redwoods trails: 30 minutes to half a day; pick a trail at the visitor centre.
@@ -105,12 +105,12 @@ Recommended walks:
 - Safety: geothermal ground can be dangerous. Always stay on marked tracks and behind barriers.
 
 ## How hiring works
-- Applicants can ask Leslie anything, then fill in the questionnaire at the bottom of the page, then book a short phone call with Nathan.
+- Applicants can ask Leslie anything, then fill in the questionnaire at the bottom of the page, then book a short phone call with the farm manager.
 - In the questionnaire, applicants give the first day they can start and their last day available.
 - The questionnaire also asks about previous work experience (from their home country or in New Zealand; any kind of work counts) and a little about themselves, their spare time and hobbies.
-- Applicants can request a farm visit in the questionnaire by picking a time slot. Visits are between milkings, at 10:00 am or 12:30 pm, Monday to Saturday. Nathan confirms each visit by text or email. On a visit they can see the shed, meet the team and look at the house.
+- Applicants can request a farm visit in the questionnaire by picking a time slot. Visits are between milkings, at 10:00 am or 12:30 pm, Monday to Saturday. The farm manager confirms each visit by text or email. On a visit they can see the shed, meet the team and look at the house.
 - The page and Leslie are available in English, Tagalog, Spanish, Te Reo Māori, Czech, Punjabi and Hindi. The English version is the official one.
 
-## Not covered yet (Leslie should say "I'll check with Nathan")
+## Not covered yet (Leslie should say "I'll check with the farm manager")
 - Exact start date, rent for the house, pets, whether this role continues after October.
 `;
