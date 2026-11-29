@@ -1,0 +1,3281 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Calving Season Farm Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&display=swap"
+    />
+    <style>
+      /* Layout: photo-led hero, calm single column of sections, questionnaire at the end, Friesian chat floating */
+      :root {
+        --bg: #f3f5f0;
+        --surface: #ffffff;
+        --ink: #1d241f;
+        --muted: #5b665e;
+        --line: #dde3da;
+        --accent: #2f5a3c;
+        --accent-ink: #ffffff;
+        --soft: #e7ede3;
+        --busy: #b9782c;
+        --warn-bg: #fbf3e6;
+        --err: #b3261e;
+        --display:
+          "Geist", "Noto Sans Gurmukhi", "Noto Sans Devanagari", system-ui,
+          -apple-system, "Segoe UI", sans-serif;
+        --body:
+          "Geist", "Noto Sans Gurmukhi", "Noto Sans Devanagari", system-ui,
+          -apple-system, "Segoe UI", sans-serif;
+        --r: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #121713;
+          --surface: #1a211c;
+          --ink: #e8ede6;
+          --muted: #9aa79d;
+          --line: #2b352e;
+          --accent: #8fc59c;
+          --accent-ink: #10170f;
+          --soft: #1f2a22;
+          --busy: #e0a95c;
+          --warn-bg: #2a2318;
+          --err: #ff8a80;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #121713;
+        --surface: #1a211c;
+        --ink: #e8ede6;
+        --muted: #9aa79d;
+        --line: #2b352e;
+        --accent: #8fc59c;
+        --accent-ink: #10170f;
+        --soft: #1f2a22;
+        --busy: #e0a95c;
+        --warn-bg: #2a2318;
+        --err: #ff8a80;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 17px;
+        line-height: 1.65;
+        font-weight: 400;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        margin: 0;
+        line-height: 1.08;
+      }
+      :lang(pa) h1,
+      :lang(pa) h2,
+      :lang(pa) h3,
+      :lang(hi) h1,
+      :lang(hi) h2,
+      :lang(hi) h3 {
+        letter-spacing: 0;
+        line-height: 1.3;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font: 600 15px var(--body);
+        padding: 13px 22px;
+        border-radius: var(--r);
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--accent-ink);
+        cursor: pointer;
+        text-decoration: none;
+        text-align: center;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--accent);
+      }
+      .btn:hover {
+        filter: brightness(1.07);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+        filter: none;
+      }
+
+      /* Nav */
+      nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+      }
+      nav .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-block: 18px;
+      }
+      .logo {
+        font-family: var(--display);
+        font-size: 17px;
+        font-weight: 600;
+        color: #fff;
+        letter-spacing: -0.01em;
+        min-width: 0;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      nav .btn {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.7);
+        color: #fff;
+        padding: 10px 18px;
+      }
+      .lang {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: var(--r);
+        padding: 0 4px 0 10px;
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .lang svg {
+        flex: none;
+      }
+      .lang select {
+        appearance: none;
+        -webkit-appearance: none;
+        background: transparent;
+        border: 0;
+        color: #fff;
+        font: 500 16px var(--body);
+        padding: 10px 22px 10px 2px;
+        cursor: pointer;
+        max-width: 170px;
+        background-image:
+          linear-gradient(45deg, transparent 50%, #fff 50%),
+          linear-gradient(135deg, #fff 50%, transparent 50%);
+        background-position:
+          calc(100% - 11px) 50%,
+          calc(100% - 6px) 50%;
+        background-size: 5px 5px;
+        background-repeat: no-repeat;
+      }
+      .lang select option {
+        color: #1d241f;
+        background: #fff;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        color: #fff;
+        overflow: hidden;
+        background: #1b2a22;
+      }
+      .hero .scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.55) 0%,
+          rgba(0, 0, 0, 0.25) 45%,
+          rgba(0, 0, 0, 0.6) 100%
+        );
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+        padding-block: 140px 88px;
+      }
+      .hero h1 {
+        font-size: clamp(40px, 7.6vw, 88px);
+        max-width: 13ch;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+      }
+      .hero p.lede {
+        font-size: clamp(17px, 2.2vw, 21px);
+        max-width: 48ch;
+        margin-top: 22px;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 300;
+      }
+      .hero .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+      .hero .btn {
+        background: #fff;
+        border-color: #fff;
+        color: #1d241f;
+      }
+      .hero .btn.ghost {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.75);
+      }
+      .open-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: #fff;
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 13.5px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .open-badge i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7be08f;
+        box-shadow: 0 0 0 3px rgba(123, 224, 143, 0.3);
+      }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin-top: 44px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .facts b {
+        color: #fff;
+        font-weight: 600;
+      }
+      .lang-note {
+        margin-top: 18px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* Sections */
+      section.block {
+        padding-block: clamp(60px, 10vw, 108px);
+      }
+      section.block + section.block {
+        border-top: 1px solid var(--line);
+      }
+      .head {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 40px;
+        max-width: 640px;
+      }
+      .head h2 {
+        font-size: clamp(30px, 5vw, 52px);
+      }
+      .head p {
+        color: var(--muted);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .two > * {
+        min-width: 0;
+      }
+      .prose p + p {
+        margin-top: 16px;
+      }
+      .spec {
+        display: grid;
+        border-top: 1px solid var(--line);
+        margin: 0;
+      }
+      .spec div {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .spec dt {
+        color: var(--muted);
+        flex: none;
+      }
+      .spec dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 500;
+      }
+      .who {
+        margin-top: 32px;
+        padding: 24px 26px;
+        border-radius: var(--r);
+        background: var(--soft);
+        display: grid;
+        gap: 8px;
+      }
+      .who h3 {
+        font-size: 22px;
+      }
+      .who p {
+        color: var(--muted);
+      }
+
+      /* Photos */
+      .photos {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 8px;
+        margin-top: 28px;
+      }
+      .photos img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: var(--r);
+      }
+      .cap {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .wide-photo {
+        width: 100%;
+        aspect-ratio: 21/8;
+        object-fit: cover;
+        border-radius: var(--r);
+        margin-bottom: 8px;
+      }
+
+      /* Day timeline */
+      .day {
+        display: grid;
+      }
+      .slot {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 20px;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .slot:first-child {
+        padding-top: 0;
+      }
+      .slot time {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--accent);
+        font-size: 15px;
+      }
+      .slot h3 {
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 17px;
+        line-height: 1.4;
+        letter-spacing: 0;
+      }
+      .slot p {
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+
+      /* Season */
+      .season {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1.1fr;
+        gap: 8px;
+      }
+      .phase {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 22px 22px 24px;
+        min-width: 0;
+      }
+      .phase .months {
+        display: grid;
+        grid-template-columns: repeat(var(--n), 1fr);
+        gap: 4px;
+        margin-bottom: 18px;
+      }
+      .phase .months span {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+        border-top: 4px solid var(--busy);
+        padding-top: 8px;
+        overflow-wrap: anywhere;
+      }
+      .phase.oct .months span {
+        border-color: var(--accent);
+      }
+      .phase.sum .months span {
+        border-color: var(--line);
+      }
+      .phase h3 {
+        font-size: 28px;
+      }
+      .phase ul {
+        margin: 14px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 15.5px;
+        display: grid;
+        gap: 6px;
+      }
+      .phase ul b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Map */
+      .map-frame {
+        position: relative;
+        border-radius: var(--r);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        aspect-ratio: 4/3;
+        max-width: 100%;
+      }
+      .map-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .map-frame svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .map-frame .map-land {
+        fill: var(--soft);
+      }
+      .map-frame .map-lake {
+        fill: color-mix(in srgb, #5b8fb9 35%, var(--surface));
+      }
+      .map-frame .map-road {
+        stroke: var(--busy);
+        stroke-width: 5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .map-frame .map-road-thin {
+        stroke: var(--muted);
+        stroke-width: 2;
+        fill: none;
+        stroke-dasharray: 4 5;
+      }
+      .map-frame .map-label {
+        fill: var(--ink);
+        font: 600 15px var(--body);
+      }
+      .map-frame .map-sub {
+        fill: var(--muted);
+        font: 500 12px var(--body);
+      }
+      .map-frame .map-pin {
+        fill: var(--accent);
+      }
+      .map-frame .map-pin-dot {
+        fill: var(--accent-ink);
+      }
+      .map-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 24px;
+      }
+      .address {
+        font-weight: 600;
+        margin-top: 16px;
+      }
+
+      /* Day off */
+      .places {
+        display: grid;
+        grid-template-columns: 1fr 1fr 0.8fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .place-group {
+        min-width: 0;
+      }
+      .group-h {
+        font-family: var(--body);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--accent);
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--accent);
+      }
+      .place-group ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .place {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        gap: 4px;
+      }
+      .place-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .place-top a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        min-width: 44px;
+        margin: -10px -6px -10px 0;
+      }
+      .place h4 {
+        margin: 0;
+        font-size: 16.5px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .place a {
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex: none;
+      }
+      .place a::after {
+        content: " ↗";
+      }
+      .place p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .hikes {
+        margin-top: clamp(56px, 8vw, 88px);
+      }
+      .hike-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .hike {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 22px 24px;
+        display: grid;
+        gap: 6px;
+        align-content: start;
+        min-width: 0;
+      }
+      .hike.top {
+        grid-row: span 2;
+        background: var(--soft);
+        border-color: transparent;
+      }
+      .hike.top h3 {
+        font-size: 30px;
+      }
+      .hike h3 {
+        font-size: 21px;
+      }
+      .hike .meta {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--busy);
+        font-variant-numeric: tabular-nums;
+      }
+      .hike p:not(.meta) {
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+      .safety {
+        margin-top: 16px;
+        font-size: 14px;
+        color: var(--muted);
+        padding-left: 14px;
+        border-left: 3px solid var(--busy);
+      }
+
+      /* Rules */
+      .rules {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+      .rule {
+        border-radius: var(--r);
+        padding: 26px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 8px;
+        align-content: start;
+        min-width: 0;
+      }
+      .rule.strict {
+        background: var(--warn-bg);
+        border-color: color-mix(in srgb, var(--busy) 40%, var(--line));
+      }
+      .rule .tag {
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--busy);
+      }
+      .rule h3 {
+        font-size: 24px;
+      }
+      .rule p {
+        color: var(--muted);
+        font-size: 15.5px;
+      }
+
+      /* Resources */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 0;
+      }
+      .card h3 {
+        font-size: 24px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 15.5px;
+        flex: 1;
+      }
+      .card a {
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .card a:hover {
+        text-decoration: underline;
+      }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        padding: 0;
+        margin: 0;
+      }
+      .steps li {
+        list-style: none;
+        border-top: 2px solid var(--ink);
+        padding-top: 16px;
+      }
+      .steps .n {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .steps h3 {
+        font-family: var(--body);
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      .steps p {
+        color: var(--muted);
+        font-size: 15.5px;
+        margin-top: 4px;
+      }
+
+      /* Questionnaire */
+      .q-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: clamp(20px, 4vw, 40px);
+        max-width: 760px;
+      }
+      .q-card fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 32px;
+        display: grid;
+        gap: 14px;
+        min-width: 0;
+      }
+      .q-card legend {
+        font-weight: 600;
+        font-size: 18px;
+        margin-bottom: 14px;
+        padding: 0;
+      }
+      .fields.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .q-card input[type="date"] {
+        width: 100%;
+        font: 16px var(--body);
+        padding: 10px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 46px;
+      }
+      .visit-pick {
+        display: grid;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .visit-pick .lbl {
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .visit-slots {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .visit-slots button {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 10px 8px;
+        font: 500 14px var(--body);
+        cursor: pointer;
+        line-height: 1.35;
+      }
+      .visit-slots button b {
+        display: block;
+        font-weight: 600;
+      }
+      .visit-slots button[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+      .fs-hint {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: -6px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .field {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+      }
+      .field label {
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .field .hint {
+        font-size: 13.5px;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .q-card input[type="text"],
+      .q-card input[type="tel"],
+      .q-card input[type="email"],
+      .q-card textarea {
+        width: 100%;
+        font: 16px var(--body);
+        padding: 11px 13px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .q-card textarea {
+        resize: vertical;
+        min-height: 84px;
+      }
+      .checks {
+        display: grid;
+        gap: 10px;
+      }
+      .check {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 12px;
+        align-items: start;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 15.5px;
+      }
+      .check input {
+        width: 20px;
+        height: 20px;
+        margin: 2px 0 0;
+        accent-color: var(--accent);
+      }
+      .check:has(input:checked) {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+      }
+      .radios {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .radio {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .radio input {
+        accent-color: var(--accent);
+        width: 18px;
+        height: 18px;
+        margin: 0;
+      }
+      .radio:has(input:checked) {
+        border-color: var(--accent);
+      }
+      .q-foot {
+        display: grid;
+        gap: 14px;
+      }
+      .q-foot small {
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .q-status {
+        font-size: 14.5px;
+        font-weight: 500;
+      }
+      .q-status:empty {
+        display: none;
+      }
+      .q-status.err {
+        color: var(--err);
+      }
+      .q-done {
+        display: grid;
+        gap: 12px;
+        justify-items: start;
+      }
+      .q-done h3 {
+        font-size: 28px;
+      }
+      .q-done p {
+        color: var(--muted);
+      }
+      .demo-flag.ok {
+        background: var(--soft);
+        border-color: transparent;
+        color: var(--ink);
+      }
+      .demo-flag {
+        font-size: 13px;
+        background: var(--warn-bg);
+        border: 1px solid color-mix(in srgb, var(--busy) 40%, var(--line));
+        border-radius: 8px;
+        padding: 8px 12px;
+      }
+      .hp {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      footer {
+        padding-block: 40px 120px;
+        color: var(--muted);
+        font-size: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      /* Chat: Friesian black-and-white. A deliberate fixed look, the same in light and dark mode. */
+      .fab,
+      .chat {
+        --cow-black: #141414;
+        --cow-white: #ffffff;
+        --cow-grey: #6b6b6b;
+        --cow-line: #d9d9d9;
+      }
+      .fab {
+        position: fixed;
+        left: calc(16px + env(safe-area-inset-left, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--cow-black);
+        color: var(--cow-white);
+        border: 2px solid var(--cow-white);
+        border-radius: 999px;
+        padding: 12px 20px 12px 12px;
+        font: 600 15px var(--body);
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .fab .cow {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--cow-white)
+          url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><g fill='%23141414'><path d='M38 22c44-20 92 6 86 50-5 40-52 52-84 36C8 92 2 40 38 22z'/><path d='M196 14c40-8 88 14 80 52-6 30-48 40-74 26-30-16-36-70-6-78z'/><path d='M150 150c52-26 112 6 100 62-9 44-76 58-108 30-28-24-26-74 8-92z'/><path d='M22 214c30-14 70 6 62 40-6 26-44 36-66 22-22-14-22-50 4-62z'/><path d='M266 262c22-8 50 8 44 32-4 18-34 24-48 12-14-12-14-38 4-44z'/><path d='M286 128c14-6 30 4 26 20-3 12-20 15-29 7-9-8-8-23 3-27z'/></g></svg>")
+          0 0/44px 44px;
+        border: 1.5px solid var(--cow-white);
+        flex: none;
+      }
+      .chat {
+        position: fixed;
+        left: calc(20px + env(safe-area-inset-left, 0px));
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        z-index: 30;
+        width: min(400px, calc(100vw - 32px));
+        height: min(640px, calc(100dvh - 40px));
+        background: var(--cow-white);
+        color: var(--cow-black);
+        border: 2px solid var(--cow-black);
+        border-radius: 16px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        color-scheme: light;
+      }
+      .chat header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: var(--cow-black);
+        color: var(--cow-white);
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--cow-white)
+          url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><g fill='%23141414'><path d='M38 22c44-20 92 6 86 50-5 40-52 52-84 36C8 92 2 40 38 22z'/><path d='M196 14c40-8 88 14 80 52-6 30-48 40-74 26-30-16-36-70-6-78z'/><path d='M150 150c52-26 112 6 100 62-9 44-76 58-108 30-28-24-26-74 8-92z'/><path d='M22 214c30-14 70 6 62 40-6 26-44 36-66 22-22-14-22-50 4-62z'/><path d='M266 262c22-8 50 8 44 32-4 18-34 24-48 12-14-12-14-38 4-44z'/><path d='M286 128c14-6 30 4 26 20-3 12-20 15-29 7-9-8-8-23 3-27z'/></g></svg>") -8px -4px/70px
+          70px;
+        color: var(--cow-black);
+        display: grid;
+        place-items: center;
+        font: 700 15px var(--body);
+        flex: none;
+        border: 2px solid var(--cow-white);
+      }
+      .avatar span {
+        background: var(--cow-white);
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        line-height: 1;
+      }
+      .chat header b {
+        display: block;
+        font-size: 15px;
+      }
+      .chat header small {
+        color: #bdbdbd;
+        font-size: 12.5px;
+      }
+      .chat header button {
+        margin-left: auto;
+        background: none;
+        border: 0;
+        color: var(--cow-white);
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        padding: 4px 10px;
+      }
+      .log {
+        flex: 1;
+        overflow-y: auto;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: var(--cow-white)
+          url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><g fill='%23141414'><path d='M38 22c44-20 92 6 86 50-5 40-52 52-84 36C8 92 2 40 38 22z'/><path d='M196 14c40-8 88 14 80 52-6 30-48 40-74 26-30-16-36-70-6-78z'/><path d='M150 150c52-26 112 6 100 62-9 44-76 58-108 30-28-24-26-74 8-92z'/><path d='M22 214c30-14 70 6 62 40-6 26-44 36-66 22-22-14-22-50 4-62z'/><path d='M266 262c22-8 50 8 44 32-4 18-34 24-48 12-14-12-14-38 4-44z'/><path d='M286 128c14-6 30 4 26 20-3 12-20 15-29 7-9-8-8-23 3-27z'/></g></svg>")
+          0 0/320px 320px;
+      }
+      .msg {
+        max-width: 86%;
+        padding: 11px 14px;
+        border-radius: 14px;
+        font-size: 15px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .msg.bot {
+        background: var(--cow-white);
+        color: var(--cow-black);
+        border: 1.5px solid var(--cow-black);
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+      }
+      .msg.me {
+        background: var(--cow-black);
+        color: var(--cow-white);
+        border: 1.5px solid var(--cow-white);
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+      }
+      .msg.note {
+        align-self: center;
+        background: var(--cow-white);
+        color: var(--cow-black);
+        border: 1.5px solid var(--cow-black);
+        font-size: 13px;
+        text-align: center;
+        border-radius: 999px;
+        padding: 6px 14px;
+      }
+      .typing {
+        color: var(--cow-grey);
+        font-style: italic;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        border: 1.5px solid var(--cow-black);
+        background: var(--cow-white);
+        color: var(--cow-black);
+        border-radius: 999px;
+        padding: 8px 12px;
+        font: 500 13.5px var(--body);
+        cursor: pointer;
+        text-align: left;
+      }
+      .chip:hover {
+        background: var(--cow-black);
+        color: var(--cow-white);
+      }
+      .booking {
+        align-self: stretch;
+        border: 1.5px solid var(--cow-black);
+        border-radius: 12px;
+        padding: 14px;
+        display: grid;
+        gap: 10px;
+        background: var(--cow-white);
+      }
+      .booking b {
+        font-size: 14px;
+      }
+      .slots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .slots button {
+        border: 1px solid var(--cow-line);
+        background: var(--cow-white);
+        color: var(--cow-black);
+        border-radius: 8px;
+        padding: 9px 6px;
+        font: 500 13px var(--body);
+        cursor: pointer;
+      }
+      .slots button[aria-pressed="true"] {
+        background: var(--cow-black);
+        color: var(--cow-white);
+        border-color: var(--cow-black);
+      }
+      .booking input {
+        width: 100%;
+        font: 16px var(--body);
+        padding: 10px 12px;
+        border: 1px solid var(--cow-line);
+        border-radius: 8px;
+        background: var(--cow-white);
+        color: var(--cow-black);
+      }
+      .booking .btn {
+        background: var(--cow-black);
+        border-color: var(--cow-black);
+        color: var(--cow-white);
+      }
+      .compose {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 2px solid var(--cow-black);
+        background: var(--cow-white);
+      }
+      .compose textarea {
+        flex: 1;
+        resize: none;
+        font: 16px/1.45 var(--body);
+        padding: 10px 12px;
+        border: 1px solid var(--cow-line);
+        border-radius: 10px;
+        background: var(--cow-white);
+        color: var(--cow-black);
+        max-height: 120px;
+        min-width: 0;
+      }
+      .compose button {
+        background: var(--cow-black);
+        color: var(--cow-white);
+        border: 0;
+        border-radius: 10px;
+        padding: 0 16px;
+        font: 600 14px var(--body);
+        cursor: pointer;
+      }
+      .compose button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .chat :focus-visible {
+        outline-color: var(--cow-black);
+      }
+      .fine {
+        font-size: 11.5px;
+        color: var(--cow-grey);
+        text-align: center;
+        padding: 0 12px 10px;
+        background: var(--cow-white);
+        margin: 0;
+      }
+
+      /* Tablet */
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        .season {
+          grid-template-columns: 1fr;
+        }
+        .places {
+          grid-template-columns: 1fr 1fr;
+        }
+        .place-group:last-child {
+          grid-column: 1/-1;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .fields {
+          grid-template-columns: 1fr;
+        }
+        .visit-slots {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .wide-photo {
+          aspect-ratio: 16/9;
+        }
+      }
+      /* Phone */
+      @media (max-width: 560px) {
+        body {
+          font-size: 16px;
+        }
+        nav .wrap {
+          padding-block: 14px;
+        }
+        nav .btn,
+        .logo .long {
+          display: none;
+        }
+        .lang select {
+          max-width: 130px;
+        }
+        .hero .wrap {
+          padding-block: 104px 64px;
+        }
+        .hero .actions {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .facts {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 16px;
+          margin-top: 36px;
+        }
+        .head {
+          margin-bottom: 28px;
+        }
+        .slot {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .spec div {
+          flex-direction: column;
+          gap: 2px;
+        }
+        .spec dd {
+          text-align: left;
+        }
+        .photos {
+          grid-template-columns: 1fr;
+        }
+        .places,
+        .hike-list {
+          grid-template-columns: 1fr;
+        }
+        .hike.top {
+          grid-row: auto;
+        }
+        .map-frame {
+          aspect-ratio: 1/1;
+        }
+        .map-actions .btn {
+          width: 100%;
+        }
+        .rules {
+          grid-template-columns: 1fr;
+        }
+        .rule,
+        .card {
+          padding: 22px;
+        }
+        .radios {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .fields.two-col {
+          grid-template-columns: 1fr;
+        }
+        .q-foot .btn {
+          width: 100%;
+        }
+        .fab {
+          padding: 12px 16px 12px 12px;
+        }
+        .chat {
+          left: 0;
+          bottom: 0;
+          width: 100vw;
+          height: 100%;
+          border-radius: 0;
+          border: 0;
+          padding-bottom: env(safe-area-inset-bottom, 0px);
+          padding-top: env(safe-area-inset-top, 0px);
+          background: var(--cow-black);
+        }
+        .chat .fine {
+          padding-bottom: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .chat {
+          animation: rise 0.22s ease-out;
+        }
+      }
+      @keyframes rise {
+        from {
+          transform: translateY(12px);
+          opacity: 0.6;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+    </style>
+    <style>
+      body {
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <span class="logo"
+          >Farm Assistant<span class="long"> · Calving &amp; Spring</span></span
+        >
+        <div class="nav-right">
+          <label class="lang">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20" />
+            </svg>
+            <span class="hp" data-i18n="lang.label">Language</span>
+            <select id="lang"></select>
+          </label>
+          <button class="btn" type="button" data-book data-i18n="nav.book">
+            Book a call
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img
+        class="scene"
+        src="images/hero.webp"
+        alt="Dairy cows grazing on green rolling hills at sunset"
+        data-i18n-alt="img.hero"
+      />
+      <div class="wrap">
+        <span class="open-badge"
+          ><i></i><span data-i18n="hero.badge">Position open now</span></span
+        >
+        <p
+          class="eyebrow"
+          style="color: rgba(255, 255, 255, 0.8)"
+          data-i18n="hero.eyebrow"
+        >
+          Dairy Farm Assistant · South of Rotorua
+        </p>
+        <h1 data-i18n="hero.title">
+          New to dairy? Keen to learn? Come and join us.
+        </h1>
+        <p class="lede" data-i18n="hero.lede">
+          Thanks for applying. This page shows you what the job really looks
+          like, from the 4:30 am start to the last yard washdown. Ask Leslie,
+          our assistant, anything, then fill in the short questionnaire at the
+          bottom.
+        </p>
+        <div class="actions">
+          <button class="btn" type="button" data-open-chat data-i18n="hero.ask">
+            Ask a question
+          </button>
+          <a class="btn ghost" href="#apply" data-i18n="hero.apply"
+            >Go to the questionnaire</a
+          >
+        </div>
+        <div class="facts">
+          <span data-i18n-html="fact1"><b>300</b> cows</span>
+          <span data-i18n-html="fact2"><b>40-a-side</b> herringbone</span>
+          <span data-i18n-html="fact3"><b>July to October</b>, full time</span>
+          <span data-i18n-html="fact4"><b>6 on, 1 off</b> roster</span>
+          <span data-i18n-html="fact5"
+            ><b>Furnished house</b>, power and Wi-Fi included</span
+          >
+        </div>
+        <p class="lang-note" id="lang-note" hidden data-i18n="lang.note">
+          Translated by AI. The English version is the official one.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="block" id="farm">
+        <div class="wrap two">
+          <div>
+            <div class="head">
+              <p class="eyebrow" data-i18n="farm.eyebrow">The farm</p>
+              <h2 data-i18n="farm.title">
+                A small family farm in the heart of rural New Zealand.
+              </h2>
+            </div>
+            <div class="prose">
+              <p data-i18n="farm.p1">
+                We're a small, family-owned dairy farm milking 300 cows, 30
+                minutes south of Rotorua, in a strong and supportive dairy
+                community.
+              </p>
+              <p data-i18n="farm.p2">
+                We milk through a 40-a-side herringbone with automatic cup
+                removers, and we take pride in a tidy shed, a well-run routine
+                and well-cared-for stock. This role covers our busiest stretch
+                of the year: calving from July to September, then AI and mating
+                in October.
+              </p>
+            </div>
+            <div class="who">
+              <p class="eyebrow" data-i18n="who.eyebrow">
+                Who we're looking for
+              </p>
+              <h3 data-i18n="who.title">
+                Someone fun, keen to learn, and happy in the country.
+              </h3>
+              <p data-i18n="who.p">
+                You don't need dairy experience. If you're new to the industry,
+                enjoy a laugh, and appreciate rural New Zealand, we'll teach you
+                the rest.
+              </p>
+            </div>
+          </div>
+          <dl class="spec">
+            <div>
+              <dt data-i18n="spec.loc">Location</dt>
+              <dd data-i18n="spec.loc.v">30 min south of Rotorua</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.exp">Experience</dt>
+              <dd data-i18n="spec.exp.v">Not needed, we train you</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.herd">Herd</dt>
+              <dd data-i18n="spec.herd.v">300 cows</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.shed">Shed</dt>
+              <dd data-i18n="spec.shed.v">
+                40-a-side herringbone, automatic cup removers
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.pos">Position</dt>
+              <dd data-i18n="spec.pos.v">Open now, full time, seasonal</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.season">Season</dt>
+              <dd data-i18n="spec.season.v">July to October</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.length">Ideal length</dt>
+              <dd data-i18n="spec.length.v">3 to 6 months</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.roster">Roster</dt>
+              <dd data-i18n="spec.roster.v">6 days on, 1 day off</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.house">House</dt>
+              <dd data-i18n="spec.house.v">
+                Furnished, for one person, 2 min from the shed
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.incl">Included</dt>
+              <dd data-i18n="spec.incl.v">Power and Wi-Fi</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec.gear">Gear supplied</dt>
+              <dd data-i18n="spec.gear.v">
+                Gumboots, wet weather gear, milking PPE
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="block" id="location">
+        <div class="wrap two">
+          <div>
+            <div class="head" style="margin-bottom: 0">
+              <p class="eyebrow" data-i18n="map.eyebrow">Where we are</p>
+              <h2 data-i18n="map.title">
+                Ngakuru, 30 minutes south of Rotorua.
+              </h2>
+              <p data-i18n="map.p">
+                We're in Ngakuru, a farming district
+                about 30 minutes' drive south of Rotorua. Town is close enough
+                for shopping, and the country is right on your doorstep.
+              </p>
+            </div>
+            <p class="address">Ngakuru, Rotorua</p>
+            <div class="map-actions">
+              <a
+                class="btn"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Ngakuru%2C%20Rotorua"
+                target="_blank"
+                rel="noopener"
+                data-i18n="map.open"
+                >Open in Google Maps</a
+              >
+            </div>
+          </div>
+          <div>
+            <div class="map-frame">
+              <iframe
+                title="Map showing Ngakuru, near Rotorua"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Ngakuru%2C%20Rotorua&amp;z=12&amp;output=embed"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="dayoff">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="off.eyebrow">On your day off</p>
+            <h2 data-i18n="off.title">
+              Plenty to explore within half an hour.
+            </h2>
+            <p data-i18n="off.p">
+              Ngakuru sits in the middle of New Zealand's geothermal heartland.
+            </p>
+          </div>
+          <div class="places">
+            <div class="place-group">
+              <h3 class="group-h" data-i18n="off.near">Near the farm</h3>
+              <ul>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Waikite Valley Thermal Pools</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Waikite%20Valley%20Thermal%20Pools"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.waikite">
+                    Natural hot pools fed by Te Manaroa, the largest single
+                    source of boiling water in New Zealand. Perfect after a cold
+                    milking.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Rainbow Mountain · Maunga Kākaramea</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Rainbow%20Mountain%20Maunga%20Kakaramea%20car%20park"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.rainbow">
+                    Steaming, colourful ridges, two crater lakes, and some of
+                    the best views in the region.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Te Kopia Scenic Reserve</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Te%20Kopia%20Scenic%20Reserve%20walk"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.tekopia">
+                    A short boardwalk off Te Kopia Road to a viewing platform
+                    over boiling mud pools, close to the farm.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Orakei Korako Cave &amp; Geothermal Park</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Orakei%20Korako%20Cave%20and%20Geothermal%20Park"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.orakei">
+                    A short boat ride across Lake Ohakuri to a hidden geothermal
+                    valley and cave.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <div class="place-group">
+              <h3 class="group-h" data-i18n="off.rotorua">In Rotorua</h3>
+              <ul>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Redwoods · Whakarewarewa Forest</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Redwoods%20Whakarewarewa%20Forest%20Rotorua"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.redwoods">
+                    Towering redwood trees with walking and biking trails for
+                    every level. Absolutely beautiful.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Te Puia</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Te%20Puia%20Rotorua"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.tepuia">
+                    A beautiful Māori cultural experience, with geysers, mud
+                    pools, and carvers and weavers at work.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Government Gardens</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Government%20Gardens%20Rotorua"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.gardens">
+                    Rotorua's grand lakeside gardens and the historic Bath
+                    House. Free to wander.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Rotorua Canopy Tours</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Rotorua%20Canopy%20Tours"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.canopy">
+                    Zipline high through the treetops of ancient native forest.
+                  </p>
+                </li>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Adventure Playground</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Adventure%20Playground%20451%20Ngongotaha%20Road%20Rotorua"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.adventure">
+                    Off-road buggies, horse treks and claybird shooting on the
+                    slopes of Mt Ngongotaha.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <div class="place-group">
+              <h3 class="group-h" data-i18n="off.further">A bit further</h3>
+              <ul>
+                <li class="place">
+                  <div class="place-top">
+                    <h4>Lake Taupō</h4>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Lake%20Taupo"
+                      target="_blank"
+                      rel="noopener"
+                      data-i18n="off.map"
+                      >Map</a
+                    >
+                  </div>
+                  <p data-i18n="p.taupo">
+                    About 40 minutes away. New Zealand's biggest lake, with
+                    swimming, cafés and Huka Falls nearby.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="hikes">
+            <div class="head" style="margin-bottom: 24px">
+              <p class="eyebrow" data-i18n="hike.eyebrow">Must-do walks</p>
+              <h2 data-i18n="hike.title">Lace up your boots.</h2>
+            </div>
+            <ol class="hike-list">
+              <li class="hike top">
+                <h3 data-i18n="h1.name">Rainbow Mountain summit track</h3>
+                <p class="meta" data-i18n="h1.meta">
+                  2.5 km to the top · about 1.5 hours up · moderate
+                </p>
+                <p data-i18n="h1.p">
+                  Start at the crater lakes, then climb for 360° views. On a
+                  clear day you can see Lake Taupō and the Tongariro peaks.
+                  Free, toilets at the car park, no dogs.
+                </p>
+              </li>
+              <li class="hike">
+                <h3 data-i18n="h2.name">Rainbow Mountain crater lakes</h3>
+                <p class="meta" data-i18n="h2.meta">About 15 minutes · easy</p>
+                <p data-i18n="h2.p">
+                  The first part of the summit track. A quick, easy look at two
+                  crater lakes when you're short on time.
+                </p>
+              </li>
+              <li class="hike">
+                <h3 data-i18n="h3.name">Te Kopia walk</h3>
+                <p class="meta" data-i18n="h3.meta">Under 1 hour · easiest</p>
+                <p data-i18n="h3.p">
+                  A short boardwalk to a boiling mud pool and a platform over
+                  the geothermal field. Look out for rare prostrate kānuka.
+                </p>
+              </li>
+              <li class="hike">
+                <h3 data-i18n="h4.name">Redwoods forest trails</h3>
+                <p class="meta" data-i18n="h4.meta">
+                  30 minutes to half a day · easy to moderate
+                </p>
+                <p data-i18n="h4.p">
+                  Pick a trail at the visitor centre. Short loops through the
+                  giant trees, or longer tracks for a big day out.
+                </p>
+              </li>
+              <li class="hike">
+                <h3 data-i18n="h5.name">Orakei Korako valley walk</h3>
+                <p class="meta" data-i18n="h5.meta">
+                  About 1 hour · easy, with steps
+                </p>
+                <p data-i18n="h5.p">
+                  A self-guided walk after the boat ride. Boats run from 9 am
+                  and the last one to the valley leaves at 3 pm, so go early.
+                </p>
+              </li>
+            </ol>
+            <p class="safety" data-i18n="hike.safety">
+              Geothermal ground can be dangerous. Always stay on marked tracks
+              and behind barriers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="day">
+        <div class="wrap two">
+          <div>
+            <div class="head" style="margin: 0">
+              <p class="eyebrow" data-i18n="day.eyebrow">
+                A calving-season day
+              </p>
+              <h2 data-i18n="day.title">
+                Early starts, calves to feed, and a shed you leave spotless.
+              </h2>
+              <p data-i18n="day.p">
+                This is how a typical day runs from July to September.
+              </p>
+            </div>
+            <div class="photos">
+              <img
+                src="images/milking.webp"
+                alt="A farm worker putting cups on cows in a milking shed"
+                data-i18n-alt="img.milk"
+                loading="lazy"
+              />
+              <img
+                src="images/cupping.webp"
+                alt="A farm worker attaching milking cups"
+                data-i18n-alt="img.cup"
+                loading="lazy"
+              />
+            </div>
+            <p class="cap" data-i18n="day.cap">
+              Milking is the heart of the job: cupping cows on your side of the
+              shed, twice a day.
+            </p>
+          </div>
+          <div class="day">
+            <div class="slot">
+              <time data-i18n="d1.t">4:30 am</time>
+              <div>
+                <h3 data-i18n="d1.h">Shed prep</h3>
+                <p data-i18n="d1.p">
+                  Help back and stack the cows into position for milking.
+                </p>
+              </div>
+            </div>
+            <div class="slot">
+              <time data-i18n="d2.t">Milking</time>
+              <div>
+                <h3 data-i18n="d2.h">Cupping your side</h3>
+                <p data-i18n="d2.p">
+                  Run 15 to 20 cups on your side of the herringbone. The
+                  automatic cup removers take them off, then you change rows,
+                  teat-spray, release the milked row and load the next one.
+                </p>
+              </div>
+            </div>
+            <div class="slot">
+              <time data-i18n="d3.t">Morning</time>
+              <div>
+                <h3 data-i18n="d3.h">Calf pickups and feeds</h3>
+                <p data-i18n="d3.p">
+                  Collect newborn calves from the paddock, feed them, and
+                  patiently teach new arrivals to drink.
+                </p>
+              </div>
+            </div>
+            <div class="slot">
+              <time data-i18n="d4.t">Between</time>
+              <div>
+                <h3 data-i18n="d4.h">Pens and equipment</h3>
+                <p data-i18n="d4.p">
+                  Change bedding, keep pens clean, dry and tidy, and sanitise
+                  all the feeding gear after use.
+                </p>
+              </div>
+            </div>
+            <div class="slot">
+              <time data-i18n="d5.t">2:30 pm</time>
+              <div>
+                <h3 data-i18n="d5.h">Afternoon milking and calf feed</h3>
+                <p data-i18n="d5.p">
+                  Same routine as the morning, plus the afternoon calf feed.
+                </p>
+              </div>
+            </div>
+            <div class="slot">
+              <time data-i18n="d6.t">to 4:30 pm</time>
+              <div>
+                <h3 data-i18n="d6.h">Washdown</h3>
+                <p data-i18n="d6.p">
+                  Clean every set of cups, hose the pit, wash down the whole
+                  yard, then wash and hang up your gear.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="season">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="season.eyebrow">The season</p>
+            <h2 data-i18n="season.title">
+              Two busy stretches, then a steady summer.
+            </h2>
+          </div>
+          <img
+            class="wide-photo"
+            src="images/herd.webp"
+            alt="Black and white dairy cows in a paddock behind an electric fence"
+            data-i18n-alt="img.herd"
+            loading="lazy"
+          />
+          <div class="season">
+            <article class="phase" style="--n: 3">
+              <div class="months">
+                <span data-i18n="m.jul">Jul</span
+                ><span data-i18n="m.aug">Aug</span
+                ><span data-i18n="m.sep">Sep</span>
+              </div>
+              <h3 data-i18n="calv.h">Calving</h3>
+              <ul>
+                <li data-i18n-html="calv.l1">
+                  <b>Calf rearing:</b> morning pickups, morning and afternoon
+                  feeds, teaching new calves to drink.
+                </li>
+                <li data-i18n-html="calv.l2">
+                  <b>Pen hygiene:</b> fresh bedding, clean and dry pens,
+                  sanitised feeding gear.
+                </li>
+                <li data-i18n-html="calv.l3">
+                  <b>Milking:</b> cupping 15 to 20 cups on your side, row
+                  changes, teat spray, washdown.
+                </li>
+              </ul>
+            </article>
+            <article class="phase oct" style="--n: 1">
+              <div class="months"><span data-i18n="m.oct">Oct</span></div>
+              <h3 data-i18n="mate.h">AI and mating</h3>
+              <ul>
+                <li data-i18n-html="mate.l1">
+                  <b>More shed work:</b> drafting cows in the shed for AI.
+                </li>
+                <li data-i18n-html="mate.l2">
+                  <b>Cow flow:</b> keeping cows moving calmly through the yard
+                  and shed. This is essential.
+                </li>
+                <li data-i18n="mate.l3">
+                  Twice-a-day milking continues, with weed control between
+                  milkings.
+                </li>
+              </ul>
+            </article>
+            <article class="phase sum" style="--n: 1">
+              <div class="months">
+                <span data-i18n="m.novapr">Nov – Apr</span>
+              </div>
+              <h3 data-i18n="sum.h">Natural mating and summer</h3>
+              <ul>
+                <li data-i18n-html="sum.l1">
+                  <b>Bulls with the herd:</b> AI stops in November and bulls run
+                  with the cows for natural mating.
+                </li>
+                <li data-i18n-html="sum.l2">
+                  <b>Steady routine:</b> mainly milking duties and general farm
+                  maintenance.
+                </li>
+                <li data-i18n-html="sum.l3">
+                  <b>Season ends:</b> we dry off around the end of April.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="rules">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="rules.eyebrow">Before you start</p>
+            <h2 data-i18n="rules.title">What we ask of you.</h2>
+          </div>
+          <div class="rules">
+            <article class="rule">
+              <span class="tag" data-i18n="r0.tag">Every day</span>
+              <h3 data-i18n="r0.h">A good attitude</h3>
+              <p data-i18n="r0.p">
+                Show up to work each day with a good attitude, ready to follow
+                instructions and pitch in.
+              </p>
+            </article>
+            <article class="rule">
+              <span class="tag" data-i18n="r1.tag">Fitness</span>
+              <h3 data-i18n="r1.h">Plenty of stamina</h3>
+              <p data-i18n="r1.p">
+                Early mornings, lifting calves and weed control between
+                milkings. A good level of physical fitness is essential.
+              </p>
+            </article>
+            <article class="rule strict">
+              <span class="tag" data-i18n="r2.tag">Every milking</span>
+              <h3 data-i18n="r2.h">Look after your gear</h3>
+              <p data-i18n="r2.p">
+                We supply gumboots, wet weather gear and milking PPE. Wash,
+                clean and hang it all up straight after every milking.
+              </p>
+            </article>
+            <article class="rule strict">
+              <span class="tag" data-i18n="r3.tag">Strict rule</span>
+              <h3 data-i18n="r3.h">Keep the tanker track clear</h3>
+              <p data-i18n="r3.p">
+                Never park your own vehicle anywhere that blocks the main milk
+                tanker track. The tanker needs access at all times.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="resources">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="res.eyebrow">Useful reading</p>
+            <h2 data-i18n="res.title">Get a head start before the call.</h2>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <h3 data-i18n="c1.h">New to dairy</h3>
+              <p data-i18n="c1.p">
+                DairyNZ's guides for people starting out, covering milking, calf
+                rearing and animal care.
+              </p>
+              <a href="https://www.dairynz.co.nz" target="_blank" rel="noopener"
+                >DairyNZ →</a
+              >
+            </article>
+            <article class="card">
+              <h3 data-i18n="c2.h">Staying safe</h3>
+              <p data-i18n="c2.p">
+                WorkSafe's farming guidance on vehicles, quad bikes and working
+                around stock.
+              </p>
+              <a
+                href="https://www.worksafe.govt.nz"
+                target="_blank"
+                rel="noopener"
+                >WorkSafe NZ →</a
+              >
+            </article>
+            <article class="card">
+              <h3 data-i18n="c3.h">Your rights at work</h3>
+              <p data-i18n="c3.p">
+                Pay, leave, breaks and employment agreements, explained by the
+                government.
+              </p>
+              <a
+                href="https://www.employment.govt.nz"
+                target="_blank"
+                rel="noopener"
+                >Employment NZ →</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="next">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="next.eyebrow">What happens next</p>
+            <h2 data-i18n="next.title">Three simple steps.</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="n" data-i18n="step1">Step 1</span>
+              <h3 data-i18n="s1.h">Ask anything</h3>
+              <p data-i18n="s1.p">Use the chat. Nothing's a silly question.</p>
+            </li>
+            <li>
+              <span class="n" data-i18n="step2">Step 2</span>
+              <h3 data-i18n="s2.h">Fill in the questionnaire</h3>
+              <p data-i18n="s2.p">
+                Confirm you've read everything and answer a few quick questions.
+              </p>
+            </li>
+            <li>
+              <span class="n" data-i18n="step3">Step 3</span>
+              <h3 data-i18n="s3.h">Have a yarn</h3>
+              <p data-i18n="s3.p">
+                Book a 15-minute phone call with Nathan, between milkings or in
+                the evening.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" id="apply">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow" data-i18n="q.eyebrow">Questionnaire</p>
+            <h2 data-i18n="q.title">Before we talk</h2>
+            <p data-i18n="q.p">
+              This goes straight to Nathan. It takes about three minutes.
+            </p>
+          </div>
+          <div class="q-card">
+            <form
+              id="apply-form"
+              name="applicant-questionnaire"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              novalidate
+            >
+              <input
+                type="hidden"
+                name="form-name"
+                value="applicant-questionnaire"
+              />
+              <p class="hp">
+                <label
+                  >Leave this empty
+                  <input name="bot-field" tabindex="-1" autocomplete="off"
+                /></label>
+              </p>
+              <input
+                type="hidden"
+                name="language"
+                id="f-language"
+                value="English"
+              />
+              <input
+                type="hidden"
+                name="chat_with_leslie"
+                id="f-chat"
+                value=""
+              />
+
+              <fieldset>
+                <legend data-i18n="q.contact">Your details</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="f-name" data-i18n="q.name">Full name</label
+                    ><input
+                      type="text"
+                      id="f-name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="f-phone" data-i18n="q.phone">Phone number</label
+                    ><input
+                      type="tel"
+                      id="f-phone"
+                      name="phone"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="f-email" data-i18n="q.email">Email</label
+                    ><input
+                      type="email"
+                      id="f-email"
+                      name="email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.confirm">Please tick to confirm</legend>
+                <div class="checks">
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c1"
+                      name="read_the_page"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c1"
+                      >I've read this page and understand what the role
+                      involves.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c2"
+                      name="understands_milking_twice_daily_and_washdown"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c2"
+                      >I understand the main job is milking twice a day (4:30 am
+                      start and 2:30 pm afternoon milking) and helping with the
+                      washdown.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c3"
+                      name="understands_fitness_needed"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c3"
+                      >I understand the role needs good physical fitness.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c4"
+                      name="follows_spoken_english_instructions"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c4"
+                      >I can understand and follow spoken instructions in
+                      English, including safety instructions.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c5"
+                      name="happy_to_follow_instructions_and_learn"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c5"
+                      >I'm happy to follow instructions and learn new
+                      tasks.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c6"
+                      name="understands_house_is_for_one_person"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c6"
+                      >I understand the house is set up for one person
+                      only.</span
+                    ></label
+                  >
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      id="f-c7"
+                      name="tanker_track_and_gear_rules"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.c7"
+                      >I'll keep my vehicle clear of the tanker track and wash
+                      and hang up my gear after every milking.</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.vehicle">
+                  Do you have your own vehicle and a full driver's licence?
+                </legend>
+                <div class="radios">
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-v1"
+                      name="own_vehicle_and_full_licence"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.v.yes">Yes</span></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-v2"
+                      name="own_vehicle_and_full_licence"
+                      value="No"
+                    /><span data-i18n="q.v.no">No</span></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-v3"
+                      name="own_vehicle_and_full_licence"
+                      value="Working on it"
+                    /><span data-i18n="q.v.working">Working on it</span></label
+                  >
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.rtw">
+                  Do you have a current visa or citizenship that lets you work
+                  in New Zealand?
+                </legend>
+                <p class="fs-hint" data-i18n="q.rtw.hint">
+                  For example NZ or Australian citizenship or residence, a
+                  Working Holiday visa, or an open work visa. A visitor
+                  (tourist) visa does not allow you to work.
+                </p>
+                <div class="radios">
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-w1"
+                      name="entitled_to_work_in_nz"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.v.yes">Yes</span></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-w2"
+                      name="entitled_to_work_in_nz"
+                      value="No"
+                    /><span data-i18n="q.v.no">No</span></label
+                  >
+                </div>
+                <div class="field">
+                  <label for="f-visa"
+                    ><span data-i18n="q.visa"
+                      >If you're on a visa, which type is it and when does it
+                      expire?</span
+                    >
+                    <span class="hint" data-i18n="q.optional"
+                      >(optional)</span
+                    ></label
+                  ><input type="text" id="f-visa" name="visa_type_and_expiry" />
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.avail">
+                  How long are you available to work?
+                </legend>
+                <p class="fs-hint" data-i18n="q.avail.hint">
+                  We'd ideally like someone for 3 to 6 months.
+                </p>
+                <div class="radios">
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-a1"
+                      name="availability"
+                      value="Less than 3 months"
+                      required
+                    /><span data-i18n="q.a1">Less than 3 months</span></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-a2"
+                      name="availability"
+                      value="3 to 6 months"
+                    /><span data-i18n="q.a2">3 to 6 months</span></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-a3"
+                      name="availability"
+                      value="More than 6 months"
+                    /><span data-i18n="q.a3">More than 6 months</span></label
+                  >
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.dates">Your dates</legend>
+                <div class="fields two-col">
+                  <div class="field">
+                    <label for="f-start" data-i18n="q.startdate"
+                      >First day you can start</label
+                    ><input
+                      type="date"
+                      id="f-start"
+                      name="start_date"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="f-end" data-i18n="q.lastdate"
+                      >Last day you can work</label
+                    ><input type="date" id="f-end" name="last_day" required />
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="q.visit">
+                  Would you like to visit the farm?
+                </legend>
+                <p class="fs-hint" data-i18n="q.visit.hint">
+                  Come and see the shed, meet the team and look at the house.
+                  Visits are between milkings.
+                </p>
+                <input
+                  type="hidden"
+                  name="farm_visit_time"
+                  id="f-visit-time"
+                  value=""
+                />
+                <div class="radios">
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-vis1"
+                      name="wants_farm_visit"
+                      value="Yes"
+                      required
+                    /><span data-i18n="q.visit.yes"
+                      >Yes, I'd like to visit</span
+                    ></label
+                  >
+                  <label class="radio"
+                    ><input
+                      type="radio"
+                      id="f-vis2"
+                      name="wants_farm_visit"
+                      value="No"
+                    /><span data-i18n="q.visit.no">Not right now</span></label
+                  >
+                </div>
+                <div class="visit-pick" id="visit-pick" hidden>
+                  <p class="lbl" data-i18n="q.visit.pick">
+                    Pick a time that suits you
+                  </p>
+                  <div class="visit-slots" id="visit-slots"></div>
+                  <p class="fs-hint" data-i18n="q.visit.note">
+                    Nathan will confirm your visit by text or email.
+                  </p>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <div class="field">
+                  <label for="f-exp"
+                    ><span data-i18n="q.exp"
+                      >Tell us a little about your previous work experience,
+                      from your home country or in New Zealand.</span
+                    >
+                    <span class="hint" data-i18n="q.exp.hint"
+                      >Farm experience isn't needed. Any kind of work
+                      counts.</span
+                    ></label
+                  ><textarea
+                    id="f-exp"
+                    name="previous_work_experience"
+                    rows="4"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-about" data-i18n="q.about"
+                    >Tell us a little about yourself. What do you like to do in
+                    your spare time? Any hobbies?</label
+                  ><textarea
+                    id="f-about"
+                    name="about_you_and_hobbies"
+                    rows="4"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-why" data-i18n="q.why"
+                    >What appeals to you about this job?</label
+                  ><textarea
+                    id="f-why"
+                    name="what_appeals_about_this_job"
+                    rows="3"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="f-ask"
+                    ><span data-i18n="q.ask"
+                      >Anything you'd like to ask Nathan?</span
+                    >
+                    <span class="hint" data-i18n="q.optional"
+                      >(optional)</span
+                    ></label
+                  ><textarea
+                    id="f-ask"
+                    name="question_for_nathan"
+                    rows="3"
+                  ></textarea>
+                </div>
+              </fieldset>
+
+              <div class="q-foot">
+                <small data-i18n="q.privacy"
+                  >Your answers and your chat with Leslie go to Nathan and are
+                  used only for this job application.</small
+                >
+                <p class="q-status" id="q-status" role="status"></p>
+                <div>
+                  <button
+                    class="btn"
+                    type="submit"
+                    id="q-submit"
+                    data-i18n="q.submit"
+                  >
+                    Send my answers
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div class="q-done" id="q-done" hidden>
+              <h3 data-i18n="q.done.h">
+                Thanks, your answers are with Nathan.
+              </h3>
+              <p data-i18n="q.done.p">
+                Next step: book a quick call at a time that suits you.
+              </p>
+              <p class="demo-flag ok" id="q-visit-done" hidden></p>
+              <p class="demo-flag" id="q-demo" hidden>
+                Demo: nothing was sent. On the live site these answers are
+                emailed to Nathan.
+              </p>
+              <button class="btn" type="button" data-book data-i18n="nav.book">
+                Book a call
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" data-i18n="footer">
+        Small, family-owned dairy farm, 30 minutes south of Rotorua. Questions
+        Leslie can't answer go straight to Nathan.
+      </div>
+    </footer>
+
+    <button class="fab" type="button" id="fab" data-open-chat>
+      <span class="cow" aria-hidden="true"></span
+      ><span data-i18n="chat.fab">Ask Leslie</span>
+    </button>
+
+    <div class="chat" id="chat" hidden role="dialog" aria-label="Leslie">
+      <header>
+        <div class="avatar"><span>L</span></div>
+        <div>
+          <b>Leslie</b
+          ><small data-i18n="chat.sub">AI assistant for the farm</small>
+        </div>
+        <button
+          type="button"
+          id="close"
+          aria-label="Close chat"
+          data-i18n-aria="chat.close"
+        >
+          ×
+        </button>
+      </header>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div id="ts-box"></div>
+      <form class="compose" id="compose">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Ask about the job, the house, the hours…"
+          data-i18n-ph="chat.ph"
+          aria-label="Your message"
+        ></textarea>
+        <button type="submit" id="send" data-i18n="chat.send">Send</button>
+      </form>
+      <p class="fine" data-i18n="chat.fine">
+        Leslie is an AI. Nathan reads chats to follow up on your questions.
+      </p>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script>
+      // Leslie's instructions and the farm handbook live on the server (netlify/functions),
+      // so applicants can't see or change them.
+      const CAL_LINK = ""; // optional: paste your Cal.com / Calendly link to use it instead of the built-in slots
+
+      // Bot protection: the chat needs a session token, which the server only hands out after a
+      // Cloudflare Turnstile check (usually invisible). Paste your Turnstile SITE key here
+      // (the public one; the secret key goes in Netlify as TURNSTILE_SECRET_KEY).
+      // For local testing use Cloudflare's test site key: 1x00000000000000000000AA
+      const TURNSTILE_SITE_KEY = "0x4AAAAAAFYKBpIZe9LpuWai";
+
+      let session = null,
+        sessionPending = null,
+        turnstileLoad = null;
+
+      function loadTurnstile() {
+        if (!turnstileLoad)
+          turnstileLoad = new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src =
+              "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+            s.async = true;
+            s.onload = resolve;
+            s.onerror = () => {
+              turnstileLoad = null;
+              reject({ code: "unavailable" });
+            };
+            document.head.append(s);
+          });
+        return turnstileLoad;
+      }
+
+      function getSession() {
+        if (session && session.exp > Date.now() + 60000)
+          return Promise.resolve(session);
+        if (!TURNSTILE_SITE_KEY) return Promise.reject({ code: "unavailable" });
+        if (!sessionPending)
+          sessionPending = (async () => {
+            await loadTurnstile();
+            const box = $("#ts-box");
+            box.textContent = "";
+            const check = await new Promise((resolve, reject) => {
+              window.turnstile.render(box, {
+                sitekey: TURNSTILE_SITE_KEY,
+                appearance: "interaction-only",
+                callback: resolve,
+                "error-callback": () => reject({ code: "unavailable" }),
+                "timeout-callback": () => reject({ code: "unavailable" }),
+              });
+            });
+            box.textContent = "";
+            const res = await fetch("/api/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ turnstile: check }),
+            });
+            if (res.status === 429) throw { code: "rate_limited" };
+            if (!res.ok) throw { code: "unavailable" };
+            const { token, expiresIn } = await res.json();
+            return (session = { token, exp: Date.now() + expiresIn * 1000 });
+          })().finally(() => {
+            sessionPending = null;
+          });
+        return sessionPending;
+      }
+
+      async function askBot(turns, onText) {
+        const send = async () => {
+          const s = await getSession();
+          return fetch("/api/chat", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + s.token,
+            },
+            body: JSON.stringify({ messages: turns, lang: lang }),
+          });
+        };
+        let res = await send();
+        if (res.status === 401) {
+          session = null;
+          res = await send();
+        }
+        if (res.status === 503) throw { code: "unavailable" };
+        if (res.status === 429) throw { code: "rate_limited" };
+        if (!res.ok) throw { code: "upstream_error" };
+        const { reply } = await res.json();
+        onText(reply);
+        return reply;
+      }
+
+      async function bookCall(details) {
+        const s = await getSession();
+        const res = await fetch("/api/book", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + s.token,
+          },
+          body: JSON.stringify(details),
+        });
+        if (!res.ok) throw new Error("Booking failed");
+      }
+
+      // Netlify Forms: posting the form to "/" stores it and emails you (turn on email
+      // notifications in the Netlify dashboard under Forms).
+      async function submitApplication(form) {
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        });
+        if (!res.ok) throw new Error("Form failed");
+        return { demo: false };
+      }
+
+      const $ = (s) => document.querySelector(s);
+      const log = $("#log"),
+        chat = $("#chat"),
+        fab = $("#fab"),
+        input = $("#input"),
+        send = $("#send");
+      let turns = [];
+      let busy = false,
+        opened = false;
+
+      /* ---------- Language ---------- */
+      let lang = "en";
+      const t = (k, vars) => {
+        let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+        if (vars)
+          for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
+        return s;
+      };
+      const langInfo = () => LANGS.find((l) => l.code === lang) || LANGS[0];
+
+      function applyLang(code) {
+        lang = I18N[code] ? code : "en";
+        document.documentElement.lang = lang;
+        document
+          .querySelectorAll("[data-i18n]")
+          .forEach((el) => (el.textContent = t(el.dataset.i18n)));
+        document
+          .querySelectorAll("[data-i18n-html]")
+          .forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+        document
+          .querySelectorAll("[data-i18n-ph]")
+          .forEach((el) => (el.placeholder = t(el.dataset.i18nPh)));
+        document
+          .querySelectorAll("[data-i18n-alt]")
+          .forEach((el) => (el.alt = t(el.dataset.i18nAlt)));
+        document
+          .querySelectorAll("[data-i18n-aria]")
+          .forEach((el) =>
+            el.setAttribute("aria-label", t(el.dataset.i18nAria)),
+          );
+        $("#lang-note").hidden = lang === "en";
+        $("#lang").value = lang;
+        const chips = log.querySelector(".chips");
+        if (chips) {
+          chips.remove();
+          addChips();
+        }
+        if (typeof renderVisitSlots === "function" && !$("#visit-pick").hidden)
+          renderVisitSlots();
+        try {
+          localStorage.setItem("farm-lang", lang);
+        } catch (_) {}
+      }
+
+      /* ---------- Chat ---------- */
+      function bubble(cls, text) {
+        const d = document.createElement("div");
+        d.className = "msg " + cls;
+        d.textContent = text;
+        log.append(d);
+        log.scrollTop = log.scrollHeight;
+        return d;
+      }
+
+      function addChips() {
+        const c = document.createElement("div");
+        c.className = "chips";
+        ["chip1", "chip2", "chip3", "chip4"].forEach((k) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = t(k);
+          b.onclick = () => {
+            c.remove();
+            ask(t(k));
+          };
+          c.append(b);
+        });
+        log.append(c);
+      }
+
+      function openChat() {
+        chat.hidden = false;
+        fab.hidden = true;
+        if (!opened) {
+          opened = true;
+          bubble("bot", t("chat.hello"));
+          addChips();
+          getSession().catch(() => {});
+        }
+        if (window.matchMedia("(min-width:561px)").matches) input.focus();
+      }
+      function closeChat() {
+        chat.hidden = true;
+        fab.hidden = false;
+      }
+
+      async function ask(text) {
+        if (busy || !text.trim()) return;
+        busy = true;
+        send.disabled = true;
+        log.querySelector(".chips")?.remove();
+        bubble("me", text);
+        turns.push({ role: "user", content: text });
+        turns = turns.slice(-16);
+        while (turns.length && turns[0].role !== "user") turns.shift();
+        const out = bubble("bot typing", t("chat.typing"));
+        try {
+          const reply = await askBot(turns, (txt) => {
+            const shown = txt.replace(/\[\[BOOK\]\]/g, "").trim();
+            if (shown) {
+              out.classList.remove("typing");
+              out.textContent = shown;
+              log.scrollTop = log.scrollHeight;
+            }
+          });
+          const wantsBooking = reply.includes("[[BOOK]]");
+          const clean = reply.replace(/\[\[BOOK\]\]/g, "").trim();
+          out.classList.remove("typing");
+          out.textContent = clean;
+          turns.push({ role: "assistant", content: clean });
+          if (wantsBooking) showBooking();
+        } catch (e) {
+          out.classList.remove("typing");
+          out.textContent =
+            e && e.text ? e.text.replace(/\[\[BOOK\]\]/g, "").trim() : "";
+          if (!out.textContent) out.remove();
+          turns.pop();
+          const note = errorCopy(e && e.code);
+          if (note) bubble("note", note);
+        } finally {
+          busy = false;
+          send.disabled = false;
+        }
+      }
+
+      function transcriptText() {
+        return (
+          turns
+            .map(
+              (m) =>
+                (m.role === "user" ? "Applicant: " : "Leslie: ") + m.content,
+            )
+            .join("\n\n") || "(No chat)"
+        );
+      }
+
+      /* Booking: time slots between milkings (12:30 pm) or in the evening (7:00 pm).
+   In production you can set CAL_LINK (see README) to open Cal.com or Calendly instead. */
+      function fmt(loc, opts) {
+        try {
+          return new Intl.DateTimeFormat(loc, opts);
+        } catch (_) {
+          return new Intl.DateTimeFormat("en-NZ", opts);
+        }
+      }
+      function nextSlots() {
+        const out = [],
+          d = new Date();
+        const loc = langInfo().locale;
+        const dayL = fmt(loc, {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          }),
+          timeL = fmt(loc, { hour: "numeric", minute: "2-digit" });
+        const dayE = fmt("en-NZ", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        });
+        while (out.length < 6) {
+          d.setDate(d.getDate() + 1);
+          if (d.getDay() === 0) continue;
+          for (const [h, m, en] of [
+            [12, 30, "12:30 pm"],
+            [19, 0, "7:00 pm"],
+          ]) {
+            if (out.length >= 6) break;
+            const at = new Date(d);
+            at.setHours(h, m, 0, 0);
+            out.push({
+              label: dayL.format(d) + " · " + timeL.format(at),
+              en: dayE.format(d) + " " + en,
+            });
+          }
+        }
+        return out;
+      }
+
+      function showBooking() {
+        if (typeof CAL_LINK === "string" && CAL_LINK) {
+          window.open(CAL_LINK, "_blank", "noopener");
+          return;
+        }
+        if (chat.hidden) openChat();
+        const existing = log.querySelector(".booking");
+        if (existing) {
+          existing.scrollIntoView({ block: "nearest" });
+          return;
+        }
+        const box = document.createElement("div");
+        box.className = "booking";
+        const title = document.createElement("b");
+        title.textContent = t("book.title");
+        const slots = document.createElement("div");
+        slots.className = "slots";
+        const nameI = document.createElement("input");
+        nameI.id = "bk-name";
+        nameI.placeholder = t("book.name");
+        nameI.autocomplete = "name";
+        const phoneI = document.createElement("input");
+        phoneI.id = "bk-phone";
+        phoneI.placeholder = t("book.phone");
+        phoneI.autocomplete = "tel";
+        phoneI.inputMode = "tel";
+        const confirm = document.createElement("button");
+        confirm.type = "button";
+        confirm.className = "btn";
+        confirm.disabled = true;
+        confirm.textContent = t("book.confirm");
+        box.append(title, slots, nameI, phoneI, confirm);
+        let pick = null;
+        nextSlots().forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = s.label;
+          b.setAttribute("aria-pressed", "false");
+          b.onclick = () => {
+            slots
+              .querySelectorAll("button")
+              .forEach((x) => x.setAttribute("aria-pressed", "false"));
+            b.setAttribute("aria-pressed", "true");
+            pick = s;
+            check();
+          };
+          slots.append(b);
+        });
+        if ($("#f-name").value) nameI.value = $("#f-name").value;
+        if ($("#f-phone").value) phoneI.value = $("#f-phone").value;
+        function check() {
+          confirm.disabled = !(
+            pick &&
+            nameI.value.trim() &&
+            phoneI.value.trim()
+          );
+        }
+        nameI.oninput = check;
+        phoneI.oninput = check;
+        confirm.onclick = async () => {
+          const name = nameI.value.trim();
+          confirm.disabled = true;
+          let ok = true;
+          try {
+            await bookCall({
+              slot: pick.en,
+              name,
+              phone: phoneI.value.trim(),
+              language: langInfo().label,
+              transcript: turns,
+            });
+          } catch (_) {
+            ok = false;
+          }
+          box.remove();
+          const msg = ok
+            ? t("book.done", { name: name.split(" ")[0], slot: pick.label })
+            : t("book.fail");
+          bubble("bot", msg);
+          if (ok)
+            turns.push(
+              {
+                role: "user",
+                content: "(I booked a call for " + pick.en + ".)",
+              },
+              { role: "assistant", content: msg },
+            );
+        };
+        log.append(box);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function errorCopy(code) {
+        switch (code) {
+          case "not_granted":
+          case "sampling_disabled":
+          case "unavailable":
+            return t("err.unavail");
+          case "refused":
+            return t("err.refused");
+          case "cancelled":
+            return "";
+          default:
+            return t("err.generic");
+        }
+      }
+
+      /* ---------- Start up ---------- */
+      (function initLang() {
+        const sel = $("#lang");
+        LANGS.forEach((l) => {
+          const o = document.createElement("option");
+          o.value = l.code;
+          o.textContent = l.label;
+          sel.append(o);
+        });
+        sel.addEventListener("change", () => applyLang(sel.value));
+        let start = "";
+        try {
+          start = localStorage.getItem("farm-lang") || "";
+        } catch (_) {}
+        if (!start || !I18N[start]) {
+          const navLang = (navigator.language || "en")
+            .toLowerCase()
+            .split("-")[0];
+          start =
+            {
+              fil: "tl",
+              tl: "tl",
+              es: "es",
+              mi: "mi",
+              cs: "cs",
+              pa: "pa",
+              hi: "hi",
+            }[navLang] || "en";
+        }
+        applyLang(start);
+      })();
+
+      document
+        .querySelectorAll("[data-open-chat]")
+        .forEach((b) => b.addEventListener("click", openChat));
+      document.querySelectorAll("[data-book]").forEach((b) =>
+        b.addEventListener("click", () => {
+          if (chat.hidden) openChat();
+          showBooking();
+        }),
+      );
+      $("#close").onclick = closeChat;
+      $("#compose").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const v = input.value;
+        input.value = "";
+        ask(v);
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          $("#compose").requestSubmit();
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !chat.hidden) closeChat();
+      });
+
+      /* Farm visit slots: weekdays and Saturdays from 2 days out, between milkings (10:00 am or 12:30 pm). */
+      let visitPick = null;
+      function visitSlots() {
+        const out = [],
+          d = new Date();
+        d.setDate(d.getDate() + 1);
+        const loc = langInfo().locale;
+        const dayL = fmt(loc, {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+          }),
+          timeL = fmt(loc, { hour: "numeric", minute: "2-digit" });
+        const dayE = fmt("en-NZ", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+        });
+        while (out.length < 8) {
+          d.setDate(d.getDate() + 1);
+          if (d.getDay() === 0) continue;
+          for (const [h, m, en] of [
+            [10, 0, "10:00 am"],
+            [12, 30, "12:30 pm"],
+          ]) {
+            const at = new Date(d);
+            at.setHours(h, m, 0, 0);
+            out.push({
+              day: dayL.format(d),
+              time: timeL.format(at),
+              en: dayE.format(d) + " " + en,
+            });
+          }
+        }
+        return out;
+      }
+      function renderVisitSlots() {
+        const box = $("#visit-slots");
+        box.textContent = "";
+        visitSlots().forEach((s) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          const day = document.createElement("b");
+          day.textContent = s.day;
+          b.append(day, document.createTextNode(s.time));
+          b.setAttribute(
+            "aria-pressed",
+            String(visitPick && visitPick.en === s.en),
+          );
+          b.onclick = () => {
+            visitPick = s;
+            $("#f-visit-time").value = s.en;
+            box
+              .querySelectorAll("button")
+              .forEach((x) => x.setAttribute("aria-pressed", "false"));
+            b.setAttribute("aria-pressed", "true");
+          };
+          box.append(b);
+        });
+      }
+      document.querySelectorAll('input[name="wants_farm_visit"]').forEach((r) =>
+        r.addEventListener("change", () => {
+          const yes = $("#f-vis1").checked;
+          $("#visit-pick").hidden = !yes;
+          if (!yes) {
+            visitPick = null;
+            $("#f-visit-time").value = "";
+          }
+          renderVisitSlots();
+        }),
+      );
+      (function () {
+        const today = new Date();
+        const iso = new Date(
+          today.getTime() - today.getTimezoneOffset() * 60000,
+        )
+          .toISOString()
+          .slice(0, 10);
+        $("#f-start").min = iso;
+        $("#f-end").min = iso;
+        $("#f-start").addEventListener("change", () => {
+          $("#f-end").min = $("#f-start").value || iso;
+        });
+      })();
+
+      /* ---------- Questionnaire ---------- */
+      const form = $("#apply-form"),
+        qStatus = $("#q-status"),
+        qSubmit = $("#q-submit");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        qStatus.textContent = "";
+        qStatus.className = "q-status";
+        const startV = $("#f-start").value,
+          endV = $("#f-end").value;
+        $("#f-end").setCustomValidity(
+          startV && endV && endV < startV ? t("q.dates.err") : "",
+        );
+        if ($("#f-vis1").checked && !$("#f-visit-time").value) {
+          qStatus.textContent = t("q.visit.err");
+          qStatus.className = "q-status err";
+          $("#visit-pick").scrollIntoView({ block: "center" });
+          return;
+        }
+        if (!form.checkValidity()) {
+          if (startV && endV && endV < startV) {
+            qStatus.textContent = t("q.dates.err");
+            qStatus.className = "q-status err";
+            $("#f-end").focus();
+            return;
+          }
+          qStatus.textContent = t("q.missing");
+          qStatus.className = "q-status err";
+          const firstBad = form.querySelector(":invalid");
+          if (firstBad) {
+            firstBad.focus({ preventScroll: true });
+            firstBad.scrollIntoView({ block: "center" });
+          }
+          return;
+        }
+        $("#f-language").value = langInfo().label;
+        $("#f-chat").value = transcriptText();
+        qSubmit.disabled = true;
+        qSubmit.textContent = t("q.sending");
+        try {
+          const result = await submitApplication(form);
+          form.hidden = true;
+          $("#q-done").hidden = false;
+          $("#q-demo").hidden = !(result && result.demo);
+          const vd = $("#q-visit-done");
+          vd.hidden = !visitPick;
+          if (visitPick)
+            vd.textContent = t("q.done.visit", {
+              slot: visitPick.day + " · " + visitPick.time,
+            });
+          $("#q-done").scrollIntoView({ block: "center" });
+        } catch (_) {
+          qStatus.textContent = t("q.error");
+          qStatus.className = "q-status err";
+        } finally {
+          qSubmit.disabled = false;
+          qSubmit.textContent = t("q.submit");
+        }
+      });
+    </script>
+  </body>
+</html>
